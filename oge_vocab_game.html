@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OGE Vocabulary Lab</title><style>
+:root{color-scheme:dark;--bg:#0e1525;--panel:#172238;--line:#30415c;--text:#f2f5fc;--muted:#a9bad1;--accent:#77e1d1;--blue:#8eb8ff;--bad:#ffafaa;--good:#a2e6b5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#223751 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:11px;background:#1e2c43;color:var(--text);padding:11px 15px}button{cursor:pointer;transition:background .15s,border .15s}button:hover:not(:disabled){background:#2b405b;border-color:#7899c1}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.55;cursor:default}.primary{background:var(--accent);color:#082925;border-color:transparent;font-weight:750}.primary:hover:not(:disabled){background:#a7f2e7;color:#082925}.ghost{background:transparent}.wrap{max-width:970px;margin:auto;padding:28px 20px 50px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.eyebrow{font-size:.77rem;letter-spacing:.13em;color:var(--accent);font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:6px 0}h2{font-size:1.25rem;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:.88rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 10px 32px #0002}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{background:#101a2b;border:1px solid var(--line);border-radius:12px;padding:13px 15px}.stat b{font-size:1.55rem;display:block;color:var(--accent);line-height:1.2}.controls{display:grid;grid-template-columns:2fr 1.4fr .8fr;gap:12px;margin:18px 0}label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9rem}select{width:100%;min-width:0} .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions button{min-height:46px}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.topic{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}.topic span:last-child{font-size:.83rem;color:var(--muted);white-space:nowrap}.topic.active{border-color:var(--accent);background:#19393c}.tag{display:inline-flex;border:1px solid var(--line);border-radius:100px;padding:4px 11px;color:var(--muted);font-size:.8rem}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.track{height:8px;border-radius:20px;background:#0e1728;overflow:hidden;margin:13px 0 24px}.bar{height:100%;background:var(--accent);transition:width .25s}.prompt{text-align:center;padding:24px 10px 26px}.prompt .word{font-size:clamp(1.5rem,5vw,2.35rem);font-weight:750;line-height:1.25;overflow-wrap:anywhere;white-space:pre-line}.prompt .instruction{color:var(--muted);font-size:.94rem;margin-bottom:10px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{text-align:left;display:flex;gap:12px;align-items:center;min-height:67px;white-space:normal;overflow-wrap:anywhere}.key{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}.correct{border-color:var(--good)!important;background:#193e35!important;color:var(--good)!important;opacity:1!important}.wrong{border-color:var(--bad)!important;background:#482c36!important;color:var(--bad)!important;opacity:1!important}.feedback{min-height:54px;margin-top:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);white-space:pre-line}.feedback.good{color:var(--good);border-color:#447a60}.feedback.bad{color:var(--bad);border-color:#85515c}.answerline{display:flex;gap:10px;align-items:stretch}.answerline input{flex:1;min-width:0;font-size:1.12rem}.flashback{text-align:center;font-size:1.45rem;color:var(--accent);margin-bottom:20px}.center{justify-content:center}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}.listrow div:first-child{min-width:0;overflow-wrap:anywhere}.listrow b{display:block}.listrow small{color:var(--muted)}.listrow button{padding:7px 10px;flex-shrink:0}.scroll{max-height:440px;overflow:auto;padding-right:6px}.hidden{display:none!important}.warning{color:#ffd69c}.scorebig{font-size:3.2rem;color:var(--accent);font-weight:800;line-height:1.15}.audio{padding:7px 10px;min-height:38px}footer{margin-top:24px;color:var(--muted);font-size:.8rem}#search{width:100%;margin-bottom:12px}details summary{cursor:pointer;color:var(--blue)}@media(max-width:620px){.wrap{padding:18px 12px}.panel{padding:16px}.controls,.choices,.topics{grid-template-columns:1fr}.grid{gap:7px}.stat{padding:10px}.stat b{font-size:1.3rem}.stat .small{font-size:.73rem}header{align-items:flex-start}.answerline{flex-wrap:wrap}.answerline input{flex-basis:100%}.answerline button{flex:1}}
+</style></head><body><main class="wrap"><header><div><div class="eyebrow">English • Grade 9</div><h1>OGE Vocabulary Lab</h1><p class="muted small">Learn it. Recall it. Use it.</p></div><button id="homeBtn" class="ghost hidden">← Menu</button></header>
+<section id="home"><div class="grid"><div class="stat"><b id="total">0</b><span class="small muted">Vocabulary items</span></div><div class="stat"><b id="mastered">0</b><span class="small muted">Practised well</span></div><div class="stat"><b id="reviewCount">0</b><span class="small muted">Need review</span></div></div><div class="panel"><h2>Start a session</h2><p class="muted">Choose one topic. Study a few expressions, then test yourself.</p><div class="controls"><label>Topic<select id="topic"></select></label><label>Practice mode<select id="mode"><option value="learn">Learn • flashcards</option><option value="mixed">Mixed practice</option><option value="recognise">English → Russian</option><option value="recall">Russian → English</option><option value="spell">Type the English</option></select></label><label>Round size<select id="size"><option>8</option><option selected>10</option><option>15</option><option>20</option></select></label></div><div class="actions"><button class="primary" id="start">Start practice</button><button id="review">Review mistakes</button><button id="browse">Word list</button></div><p id="status" class="small muted" role="status"></p></div><div class="panel"><h2>Topic library</h2><div id="topics" class="topics"></div></div><details><summary>How progress works</summary><p class="muted small">Correct answers in different test modes build your practice score. A word enters the review list after a mistake or an “Again” rating. Two later correct test answers clear it. Flashcards help you learn, but do not count as test answers. Progress is saved in this browser when local storage is available. The optional speaker uses your device's English voice.</p><button id="reset" class="ghost small">Reset all progress</button></details></section>
+<section id="game" class="hidden panel"><div class="topline"><span id="gameTopic" class="tag"></span><span id="counter" class="muted small"></span></div><div class="track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div><div class="prompt"><div class="instruction" id="instruction"></div><div class="word" id="prompt"></div><button id="speak" class="audio ghost hidden" title="Hear the English expression">🔊 Listen</button></div><div id="interaction"></div><div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-end;margin-top:15px"><button id="next" class="primary hidden">Continue →</button></div></section>
+<section id="result" class="hidden panel"><div class="eyebrow">Session complete</div><div class="scorebig" id="resultScore"></div><h2 id="resultTitle"></h2><p id="resultText" class="muted"></p><div id="resultMisses"></div><div class="actions" style="margin-top:20px"><button class="primary" id="again">Practise again</button><button id="retry">Retry missed words</button><button id="toMixed">Test this topic</button><button id="done" class="ghost">Back to menu</button></div></section>
+<section id="library" class="hidden panel"><h2 id="libTitle">Word list</h2><p class="muted small">Read the English and Russian. Click the speaker to hear English if your browser has a voice.</p><input id="search" type="search" placeholder="Search English or Russian…" aria-label="Search vocabulary"><div class="scroll" id="libList"></div></section><footer>OGE preparation • English–Russian study bank • No account, countdown or internet required for text exercises.</footer></main>
+<script id="vocab" type="text/plain">
+# Essential adjectives
+ easy::лёгкий
+ difficult::трудный
+ useful::полезный
+ useless::бесполезный
+ interesting::интересный
+ boring::скучный
+ exciting::увлекательный
+ dull::унылый
+ important::важный
+ unimportant::неважный
+ possible::возможный
+ impossible::невозможный
+ popular::популярный
+ unpopular::непопулярный
+ usual::обычный
+ unusual::необычный
+ necessary::необходимый
+ unnecessary::ненужный
+ comfortable::удобный (по ощущениям)
+ uncomfortable::неудобный (по ощущениям)
+ convenient::удобный (практически)
+ inconvenient::неудобный (практически)
+ safe::безопасный
+ dangerous::опасный
+ healthy::здоровый
+ unhealthy::нездоровый
+ pleasant::приятный
+ unpleasant::неприятный
+ expensive::дорогой
+ cheap::дешёвый
+ modern::современный
+ old-fashioned::старомодный
+ common::распространённый
+ rare::редкий
+ similar::похожий
+ different::различный
+ busy::занятый
+ free::свободный
+ successful::успешный
+ unsuccessful::неуспешный
+ suitable::подходящий
+ enjoyable::доставляющий удовольствие
+ available::имеющийся в наличии
+ particular::конкретный
+ amazing::потрясающий
+# Appearance and personality
+ appearance::внешность
+ personality::характер, личность
+ look like::быть похожим на
+ curly hair::кудрявые волосы
+ straight hair::прямые волосы
+ friendly::дружелюбный
+ kind::добрый
+ polite::вежливый
+ honest::честный
+ helpful::отзывчивый
+ reliable::надёжный
+ responsible::ответственный
+ hard-working::трудолюбивый
+ lazy::ленивый
+ patient::терпеливый
+ shy::застенчивый
+ confident::уверенный в себе
+ sociable::общительный
+ creative::творческий
+ cheerful::жизнерадостный
+ serious::серьёзный
+ have a good sense of humour::иметь хорошее чувство юмора
+ be different from::отличаться от
+# Family and friends
+ relative::родственник
+ relationship::отношения
+ generation::поколение
+ household chores::домашние обязанности
+ close friend::близкий друг
+ make friends::заводить друзей
+ get on well with::хорошо ладить с
+ have something in common::иметь что-то общее
+ spend time together::проводить время вместе
+ keep in touch::поддерживать связь
+ trust someone::доверять кому-либо
+ rely on someone::полагаться на кого-либо
+ support each other::поддерживать друг друга
+ look after::присматривать, заботиться
+ share interests::иметь общие интересы
+ argue with::ссориться с
+ solve a problem::решать проблему
+ give advice::давать совет
+ do the washing-up::мыть посуду
+ tidy my room::убирать свою комнату
+ take out the rubbish::выносить мусор
+ celebrate a birthday::праздновать день рождения
+# Free time and hobbies
+ free time::свободное время
+ leisure activities::виды досуга
+ be interested in::интересоваться
+ be fond of::увлекаться
+ be keen on::очень увлекаться
+ be good at::хорошо уметь что-либо
+ enjoy doing something::получать удовольствие от занятия
+ prefer::предпочитать
+ take up a hobby::начать заниматься новым хобби
+ hang out with friends::проводить время с друзьями
+ go for a walk::ходить на прогулку
+ play computer games::играть в компьютерные игры
+ play a musical instrument::играть на музыкальном инструменте
+ watch a film::смотреть фильм
+ go to the cinema::ходить в кино
+ attend a concert::посещать концерт
+ read fiction::читать художественную литературу
+ adventure story::приключенческий рассказ
+ main character::главный герой
+ plot::сюжет
+ take photos::фотографировать
+ take part in a competition::участвовать в соревновании
+ join a club::вступать в кружок, клуб
+ develop skills::развивать навыки
+ have fun::веселиться
+# Health and sport
+ healthy lifestyle::здоровый образ жизни
+ daily routine::распорядок дня
+ balanced diet::сбалансированное питание
+ eating habits::пищевые привычки
+ fresh fruit and vegetables::свежие фрукты и овощи
+ get enough sleep::высыпаться
+ keep fit::поддерживать физическую форму
+ do exercise::выполнять физические упражнения
+ go jogging::бегать трусцой
+ do sports::заниматься спортом
+ outdoor activities::занятия на свежем воздухе
+ sports facilities::спортивные сооружения
+ team sports::командные виды спорта
+ take a break::делать перерыв
+ feel tired::чувствовать усталость
+ feel ill::плохо себя чувствовать
+ have a headache::испытывать головную боль
+ have a cold::быть простуженным
+ have a sore throat::испытывать боль в горле
+ have a temperature::иметь повышенную температуру
+ make an appointment::записаться на приём
+ see a doctor::обратиться к врачу
+ recover::выздоравливать
+ reduce stress::уменьшать стресс
+# Shopping and fashion
+ go shopping::ходить за покупками
+ shopping centre::торговый центр
+ customer::покупатель
+ shop assistant::продавец-консультант
+ price::цена
+ cost::стоить
+ discount::скидка
+ cheap::дешёвый
+ expensive::дорогой
+ affordable::доступный по цене
+ try on::примерять
+ fit::подходить по размеру
+ suit::идти, подходить (об одежде)
+ fashionable::модный
+ comfortable clothes::удобная одежда
+ casual clothes::повседневная одежда
+ pocket money::карманные деньги
+ save money::копить деньги
+ spend money on::тратить деньги на
+ earn money::зарабатывать деньги
+ pay for::платить за
+ buy things online::покупать вещи онлайн
+# School and education
+ education::образование
+ school subject::школьный предмет
+ timetable::расписание
+ classmate::одноклассник
+ school uniform::школьная форма
+ school rules::школьные правила
+ school facilities::школьные помещения и оборудование
+ school event::школьное мероприятие
+ compulsory::обязательный
+ optional::необязательный, по выбору
+ attend lessons::посещать уроки
+ miss a lesson::пропускать урок
+ do homework::делать домашнюю работу
+ make a mistake::совершать ошибку
+ get good marks::получать хорошие оценки
+ take an exam::сдавать экзамен
+ pass an exam::успешно сдать экзамен
+ fail an exam::провалить экзамен
+ prepare for an exam::готовиться к экзамену
+ revise for a test::повторять материал к контрольной
+ learn by heart::учить наизусть
+ make progress::добиваться успехов
+ improve my knowledge::улучшать свои знания
+ gain experience::приобретать опыт
+ concentrate on::сосредоточиться на
+ get distracted::отвлекаться
+ take notes::делать записи
+ explain::объяснять
+ make an effort::прилагать усилия
+ achieve a goal::достигать цели
+# Communication and languages
+ foreign language::иностранный язык
+ mother tongue::родной язык
+ native speaker::носитель языка
+ penfriend::друг по переписке
+ communicate with::общаться с
+ send a message::отправлять сообщение
+ receive an email::получать электронное письмо
+ reply to a message::отвечать на сообщение
+ express an opinion::выражать мнение
+ discuss a problem::обсуждать проблему
+ agree with::соглашаться с
+ disagree with::не соглашаться с
+ pronounce::произносить
+ pronunciation::произношение
+ translate::переводить
+ fluently::бегло
+ improve my English::улучшать свой английский
+ make myself understood::объясняться так, чтобы меня понимали
+ have a conversation::вести разговор
+ language barrier::языковой барьер
+# Jobs and future career
+ profession::профессия
+ occupation::род занятий
+ career::карьера
+ employer::работодатель
+ employee::работник
+ salary::зарплата
+ working conditions::условия труда
+ work experience::опыт работы
+ full-time job::работа на полный день
+ part-time job::работа на неполный день
+ engineer::инженер
+ scientist::учёный
+ software developer::разработчик программного обеспечения
+ designer::дизайнер
+ lawyer::юрист
+ journalist::журналист
+ accountant::бухгалтер
+ vet::ветеринар
+ choose a career::выбирать профессию
+ apply for a job::подавать заявление на работу
+ work in a team::работать в команде
+ work from home::работать из дома
+ be responsible for::отвечать за
+ graduate from university::окончить университет
+ make a decision::принимать решение
+ achieve success::добиваться успеха
+# Travelling and holidays
+ journey::поездка, путь
+ trip::поездка
+ destination::место назначения
+ accommodation::жильё, размещение
+ sightseeing::осмотр достопримечательностей
+ tourist attraction::туристическая достопримечательность
+ travel abroad::путешествовать за границу
+ go on holiday::отправляться в отпуск
+ go camping::ходить в поход с палатками
+ go hiking::ходить в пешие походы
+ book a hotel::бронировать гостиницу
+ book a ticket::бронировать билет
+ pack a suitcase::собирать чемодан
+ luggage::багаж
+ passport::паспорт
+ public transport::общественный транспорт
+ railway station::железнодорожный вокзал
+ airport::аэропорт
+ flight::авиарейс
+ arrive at::прибывать в (небольшое место)
+ arrive in::прибывать в (город, страну)
+ leave for::уезжать в
+ miss a train::опоздать на поезд
+ get to a place::добраться до места
+ go sightseeing::осматривать достопримечательности
+ explore new places::исследовать новые места
+ learn about other cultures::узнавать о других культурах
+ have a wonderful time::прекрасно проводить время
+# City and countryside
+ hometown::родной город
+ neighbourhood::район
+ city centre::центр города
+ countryside::сельская местность
+ village::деревня
+ local area::местность, район
+ inhabitant::житель
+ crowded::многолюдный
+ noisy::шумный
+ peaceful::спокойный
+ modern::современный
+ convenient::удобный (практически)
+ safe::безопасный
+ traffic jam::пробка
+ fresh air::свежий воздух
+ public places::общественные места
+ pedestrian crossing::пешеходный переход
+ entertainment facilities::развлекательные объекты
+ within walking distance::в пешей доступности
+ move to another city::переехать в другой город
+ advantages and disadvantages::преимущества и недостатки
+ lead a quiet life::вести спокойную жизнь
+# Nature and environment
+ environment::окружающая среда
+ wildlife::дикая природа
+ natural resources::природные ресурсы
+ pollution::загрязнение
+ air pollution::загрязнение воздуха
+ water pollution::загрязнение воды
+ climate change::изменение климата
+ global warming::глобальное потепление
+ endangered species::виды под угрозой исчезновения
+ natural habitat::естественная среда обитания
+ natural disaster::стихийное бедствие
+ earthquake::землетрясение
+ flood::наводнение
+ drought::засуха
+ forest fire::лесной пожар
+ weather forecast::прогноз погоды
+ protect nature::защищать природу
+ save energy::экономить энергию
+ save water::экономить воду
+ recycle waste::перерабатывать отходы
+ reuse bags::использовать пакеты повторно
+ throw away::выбрасывать
+ pick up litter::собирать мусор
+ plant trees::сажать деревья
+ damage the environment::наносить вред окружающей среде
+ environmentally friendly::экологически безопасный
+ take care of animals::заботиться о животных
+ make a difference::изменить ситуацию к лучшему
+# Mass media and technology
+ mass media::средства массовой информации
+ newspaper::газета
+ magazine::журнал
+ article::статья
+ news::новости
+ source of information::источник информации
+ social media::социальные сети
+ website::веб-сайт
+ device::устройство
+ screen::экран
+ app::приложение
+ internet access::доступ к интернету
+ search for information::искать информацию
+ surf the Internet::пользоваться интернетом
+ download a file::скачивать файл
+ upload a photo::загружать фотографию
+ share information::делиться информацией
+ stay in touch::оставаться на связи
+ online safety::безопасность в интернете
+ personal information::личная информация
+ reliable information::достоверная информация
+ fake news::ложные новости
+ spend time online::проводить время в интернете
+ online learning::онлайн-обучение
+ modern technology::современные технологии
+ be useful for::быть полезным для
+# Countries and cultures
+ native country::родная страна
+ motherland::родина
+ geographical location::географическое положение
+ capital city::столица
+ population::население
+ region::регион
+ border::граница
+ official language::официальный язык
+ national symbol::национальный символ
+ national flag::государственный флаг
+ national holiday::национальный праздник
+ custom::обычай
+ tradition::традиция
+ cultural heritage::культурное наследие
+ historical monument::исторический памятник
+ landmark::достопримечательность
+ ancient::древний
+ historic::исторически значимый
+ be situated in::располагаться в
+ be famous for::славиться чем-либо
+ be proud of::гордиться
+ celebrate a holiday::отмечать праздник
+ traditional dishes::традиционные блюда
+ attract tourists::привлекать туристов
+# Famous people
+ famous person::известный человек
+ outstanding::выдающийся
+ talented::талантливый
+ successful::успешный
+ well-known::широко известный
+ writer::писатель
+ poet::поэт
+ inventor::изобретатель
+ scientist::учёный
+ explorer::исследователь
+ composer::композитор
+ artist::художник
+ athlete::спортсмен
+ achievement::достижение
+ invention::изобретение
+ discovery::открытие
+ contribution::вклад
+ award::награда
+ win a prize::выиграть приз
+ become famous::стать известным
+ make a discovery::совершить открытие
+ make a contribution to::внести вклад в
+ influence::влиять на
+ inspire other people::вдохновлять других людей
+ set a good example::подавать хороший пример
+# Essential verbs
+ achieve::достигать
+ allow::позволять
+ avoid::избегать
+ believe::верить, считать
+ borrow::брать взаймы
+ lend::давать взаймы
+ choose::выбирать
+ compare::сравнивать
+ continue::продолжать
+ decide::решать
+ depend on::зависеть от
+ describe::описывать
+ develop::развивать
+ discover::обнаруживать
+ expect::ожидать
+ explain::объяснять
+ follow::следовать
+ happen::происходить
+ hope::надеяться
+ improve::улучшать
+ include::включать
+ increase::увеличивать
+ reduce::уменьшать
+ introduce::представлять, знакомить
+ offer::предлагать (что-либо)
+ organise::организовывать
+ provide::предоставлять
+ realise::осознавать
+ receive::получать
+ recommend::рекомендовать
+ remember::помнить
+ require::требовать
+ seem::казаться
+ suggest::предлагать (идею)
+ suppose::предполагать
+ wonder::задаваться вопросом
+# Speaking Task 2 • question phrases
+ How often::Как часто…?
+ How long::Как долго…?
+ How much time::Сколько времени…?
+ How far::Как далеко…?
+ How many times::Сколько раз…?
+ What kind of::Какой вид…?
+ What sort of::Какого рода…?
+ What else::Что ещё…?
+ Who with::С кем…?
+ What for::Для чего…?
+ Since when::С какого времени…?
+ At what age::В каком возрасте…?
+ What do you think of::Что ты думаешь о…?
+ What is your attitude to::Как ты относишься к…? (отношение)
+ What would you recommend::Что бы ты порекомендовал…?
+ What advice would you give::Какой совет ты бы дал…?
+ What do you prefer::Что ты предпочитаешь…?
+ What are the advantages of::Каковы преимущества…?
+ What are the disadvantages of::Каковы недостатки…?
+ What makes you::Что заставляет тебя…?
+ How do you feel about::Как ты относишься к…? (чувства)
+ What are your plans for::Какие у тебя планы на…?
+ Why do you think::Почему, по твоему мнению…?
+# Linking and speaking expressions
+ first of all::прежде всего
+ firstly::во-первых
+ secondly::во-вторых
+ also::также
+ besides::кроме того
+ moreover::более того
+ however::однако
+ although::хотя
+ because::потому что
+ because of::из-за
+ that's why::вот почему
+ as a result::в результате
+ for example::например
+ such as::такие как
+ especially::особенно
+ instead of::вместо
+ in fact::на самом деле
+ in general::в целом
+ at least::по крайней мере
+ even::даже
+ probably::вероятно
+ unfortunately::к сожалению
+ fortunately::к счастью
+ in my opinion::по моему мнению
+ as for me::что касается меня
+ personally::лично я
+ I believe that::Я считаю, что…
+ I would prefer to::Я бы предпочёл…
+ It depends on::Это зависит от…
+ The main reason is that::Главная причина в том, что…
+ One of the advantages is::Одно из преимуществ — …
+ On the one hand::С одной стороны…
+ On the other hand::С другой стороны…
+ To sum up::Подводя итог…
+# Word formation • nouns
+ action::действие (ACT)
+ activity::деятельность (ACT)
+ beauty::красота (BEAUTIFUL)
+ care::забота (CARE)
+ creation::создание (CREATE)
+ creativity::творческие способности (CREATE)
+ danger::опасность (DANGEROUS)
+ difference::различие (DIFFER)
+ education::образование (EDUCATE)
+ enjoyment::удовольствие (ENJOY)
+ excitement::волнение (EXCITE)
+ fame::слава (FAMOUS)
+ fortune::удача, судьба (FORTUNATE)
+ happiness::счастье (HAPPY)
+ health::здоровье (HEALTHY)
+ help::помощь (HELP)
+ hope::надежда (HOPE)
+ imagination::воображение (IMAGINE)
+ information::информация (INFORM)
+ interest::интерес (INTEREST)
+ luck::удача (LUCKY)
+ nature::природа (NATURAL)
+ popularity::популярность (POPULAR)
+ possibility::возможность (POSSIBLE)
+ protection::защита (PROTECT)
+ reality::реальность (REAL)
+ reliability::надёжность (RELY)
+ safety::безопасность (SAFE)
+ science::наука (SCIENTIFIC)
+ scientist::учёный (SCIENCE)
+ success::успех (SUCCEED)
+ tradition::традиция (TRADITIONAL)
+ truth::правда (TRUE)
+ use::использование (USE)
+ wonder::чудо (WONDERFUL)
+# Word formation • adjectives
+ active::активный (ACT)
+ beautiful::красивый (BEAUTY)
+ careful::осторожный (CARE)
+ careless::небрежный (CARE)
+ creative::творческий (CREATE)
+ dangerous::опасный (DANGER)
+ different::различный (DIFFER)
+ educational::образовательный (EDUCATE)
+ enjoyable::приятный (ENJOY)
+ exciting::захватывающий (EXCITE)
+ excited::взволнованный (EXCITE)
+ famous::известный (FAME)
+ fortunate::удачливый (FORTUNE)
+ happy::счастливый (HAPPINESS)
+ healthy::здоровый (HEALTH)
+ helpful::полезный, отзывчивый (HELP)
+ helpless::беспомощный (HELP)
+ hopeful::полный надежды (HOPE)
+ hopeless::безнадёжный (HOPE)
+ imaginative::с богатым воображением (IMAGINE)
+ informative::информативный (INFORM)
+ interesting::интересный (INTEREST)
+ interested::заинтересованный (INTEREST)
+ lucky::везучий (LUCK)
+ natural::естественный (NATURE)
+ popular::популярный (POPULARITY)
+ possible::возможный (POSSIBILITY)
+ protective::защитный (PROTECT)
+ real::настоящий (REALITY)
+ reliable::надёжный (RELY)
+ safe::безопасный (SAFETY)
+ scientific::научный (SCIENCE)
+ successful::успешный (SUCCESS)
+ traditional::традиционный (TRADITION)
+ true::правдивый (TRUTH)
+ useful::полезный (USE)
+ useless::бесполезный (USE)
+ wonderful::чудесный (WONDER)
+# Word formation • adverbs
+ actively::активно (ACT)
+ beautifully::красиво (BEAUTY)
+ carefully::осторожно (CARE)
+ carelessly::небрежно (CARE)
+ creatively::творчески (CREATE)
+ dangerously::опасно (DANGER)
+ differently::по-разному (DIFFER)
+ fortunately::к счастью (FORTUNE)
+ happily::счастливо (HAPPY)
+ helpfully::услужливо (HELP)
+ hopefully::с надеждой (HOPE)
+ luckily::к счастью (LUCK)
+ naturally::естественно (NATURE)
+ possibly::возможно (POSSIBLE)
+ really::действительно (REAL)
+ reliably::надёжно (RELY)
+ safely::безопасно (SAFE)
+ scientifically::научно (SCIENCE)
+ successfully::успешно (SUCCESS)
+ traditionally::традиционно (TRADITION)
+ truly::по-настоящему (TRUE)
+ usefully::с пользой (USE)
+ wonderfully::замечательно (WONDER)
+# Negative prefixes
+ unhappy::несчастный (HAPPY)
+ unusual::необычный (USUAL)
+ unlucky::невезучий (LUCKY)
+ unfriendly::недружелюбный (FRIENDLY)
+ uncomfortable::неудобный (COMFORTABLE)
+ unsuccessful::неуспешный (SUCCESSFUL)
+ unhealthy::нездоровый (HEALTHY)
+ impossible::невозможный (POSSIBLE)
+ impolite::невежливый (POLITE)
+ impatient::нетерпеливый (PATIENT)
+ incorrect::неправильный (CORRECT)
+ independent::независимый (DEPENDENT)
+ inactive::неактивный (ACTIVE)
+ irregular::нерегулярный (REGULAR)
+ irresponsible::безответственный (RESPONSIBLE)
+ dishonest::нечестный (HONEST)
+ disagree::не соглашаться (AGREE)
+ disappear::исчезать (APPEAR)
+ dislike::не любить (LIKE)
+ misunderstand::неправильно понимать (UNDERSTAND)
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a};
+const groups=new Map(),items=[];let current='';for(const line of $('vocab').textContent.trim().split('\n')){const s=line.trim();if(!s)continue;if(s.startsWith('# ')){current=s.slice(2);groups.set(current,[]);continue}const [en,ru]=s.split('::');if(!en||!ru)continue;const item={id:current+'|'+en,en,ru,topic:current};groups.get(current).push(item);items.push(item)}
+const key='oge-vocab-lab-v1';let stats={},storageOK=true;try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))stats=parsed;}localStorage.setItem(key,JSON.stringify(stats))}catch(e){storageOK=false}
+const state=id=>stats[id]||{hits:0,misses:0,modes:[],pending:false,streak:0,last:0};function save(){try{localStorage.setItem(key,JSON.stringify(stats))}catch(e){storageOK=false}}function mastered(i){const s=state(i.id);return s.hits>=3&&s.modes.length>=2&&!s.pending}function record(i,ok,mode){const s={...state(i.id)};s.modes=[...s.modes];s.last=Date.now();if(mode==='learn'){if(!ok){s.pending=true;s.streak=0}}else if(ok){s.hits++;if(!s.modes.includes(mode))s.modes.push(mode);if(s.pending){s.streak++;if(s.streak>=2)s.pending=false}}else{s.misses++;s.pending=true;s.streak=0}stats[i.id]=s;save()}
+const shuffle=arr=>{const a=[...arr];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").replace(/[–—-]/g,' ').replace(/[?!.,…]/g,'').trim().replace(/\s+/g,' ');
+const variants={'organise':['organize'],'realise':['realize'],'neighbourhood':['neighborhood'],'shopping centre':['shopping center'],'city centre':['city center'],'penfriend':['pen friend','pen pal'],'app':['application'],'humour':['humor'],'have a good sense of humour':['have a good sense of humor'],'go on holiday':['go on vacation'],'watch a film':['watch a movie'],'do the washing-up':['do the washing up'],'surf the Internet':['surf the internet'],'get good marks':['get good grades'],'revise for a test':['review for a test'],'take photos':['take pictures'],'fresh fruit and vegetables':['fresh fruits and vegetables'],'be situated in':['be located in'],'vet':['veterinarian'],'do sports':['play sports'],'take out the rubbish':['take out the trash']};function accepted(i,value){return [i.en,...(variants[i.en]||[])].some(a=>norm(a)===norm(value))}
+const speechSupported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;function say(s){if(!speechSupported)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.88;const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang.toLowerCase()==='en-gb')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const topicSel=$('topic');for(const [g,a] of groups){const o=el('option','',g);o.value=g;topicSel.append(o)}const allOpt=el('option','','');allOpt.value='ALL';allOpt.textContent='All topics • mixed review';topicSel.append(allOpt);
+let round=[],idx=0,mode='learn',roundTopic='',lastCfg=null,missed=[],right=0,answered=false,actualMode='',hintUsed=false;let screen='home';
+function show(name){screen=name;for(const id of ['home','game','result','library'])$(id).classList.toggle('hidden',id!==name);$('homeBtn').classList.toggle('hidden',name==='home');if(speechSupported)speechSynthesis.cancel();window.scrollTo(0,0)}function home(){refresh();show('home')}
+function refresh(){const review=items.filter(i=>state(i.id).pending).length;$('total').textContent=items.length;$('mastered').textContent=items.filter(mastered).length;$('reviewCount').textContent=review;$('review').disabled=!review;$('status').textContent=storageOK?'Progress is saved on this browser.':'Progress is available for this session only (storage unavailable).';$('topics').replaceChildren();for(const [g,a] of groups){const b=el('button','topic'+(topicSel.value===g?' active':''));b.append(el('span','',g),el('span','',a.filter(mastered).length+'/'+a.length));b.onclick=()=>{topicSel.value=g;refresh();topicSel.focus()};$('topics').append(b)}}
+function pool(t){return t==='ALL'?items:(groups.get(t)||[])}function choose(t,n,review=false){const a=pool(t).filter(i=>!review||state(i.id).pending);return shuffle(a).sort((a,b)=>{const x=state(a.id),y=state(b.id);return Number(y.pending)-Number(x.pending)||Number(mastered(a))-Number(mastered(b))||x.hits-y.hits||x.last-y.last}).slice(0,n)}
+function start(cfg,exact){lastCfg={...cfg};mode=cfg.mode;roundTopic=cfg.topic;round=exact?[...exact]:choose(cfg.topic,cfg.n,cfg.review);if(!round.length){home();return}idx=0;right=0;missed=[];show('game');render()}
+function config(){return{topic:topicSel.value,mode:$('mode').value,n:Number($('size').value),review:false}}
+function currentItem(){return round[idx]}function progress(){let p=Math.round((idx+(answered?1:0))/round.length*100);$('bar').style.width=p+'%';$('bar').parentElement.setAttribute('aria-valuenow',p)}
+function render(){const i=currentItem();answered=false;hintUsed=false;actualMode=mode==='mixed'?['recognise','recall','spell'][idx%3]:mode;$('gameTopic').textContent=i.topic;$('counter').textContent=`${idx+1} / ${round.length}`;progress();$('feedback').className='feedback hidden';$('feedback').textContent='';$('next').classList.add('hidden');$('interaction').replaceChildren();$('speak').classList.toggle('hidden',!speechSupported||!['learn','recognise'].includes(actualMode));$('speak').onclick=()=>say(i.en);$('prompt').textContent=actualMode==='learn'||actualMode==='recognise'?i.en:i.ru;
+if(actualMode==='learn'){$('instruction').textContent='Think of the Russian meaning, then reveal.';const row=el('div','actions center'),b=el('button','primary','Reveal translation');row.append(b);$('interaction').append(row);b.onclick=()=>{const back=el('div','flashback',i.ru);const controls=el('div','actions center'),again=el('button','','Again'),know=el('button','primary','I know it');controls.append(again,know);$('interaction').replaceChildren(back,controls);again.onclick=()=>finish(false);know.onclick=()=>finish(true);know.focus()};b.focus();return}
+if(actualMode==='spell'){$('instruction').textContent='Type the English word or phrase.';const row=el('div','answerline'),input=el('input');input.placeholder='Type in English…';input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','English answer');input.id='typed';const check=el('button','primary','Check'),hint=el('button','','Hint'),skip=el('button','ghost','Show answer');row.append(input,check,hint,skip);const hintText=el('p','muted small','');$('interaction').append(row,hintText);const submit=()=>{if(!answered&&input.value.trim())finish(accepted(i,input.value)&&!hintUsed)};check.onclick=submit;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};hint.onclick=()=>{hintUsed=true;hintText.textContent=i.en.split(' ').map(w=>w.charAt(0)+'·'.repeat(Math.max(0,w.length-1))).join(' ');hint.disabled=true;input.focus()};skip.onclick=()=>finish(false);input.focus();return}
+const field=actualMode==='recognise'?'ru':'en';$('instruction').textContent=actualMode==='recognise'?'Choose the Russian translation.':'Choose the English expression.';const correct=i[field];const seen=new Set([norm(correct)]);let distractors=[];const same=shuffle(groups.get(i.topic)||[]);const other=shuffle(items);for(const d of [...same,...other]){if(d.id===i.id||norm(d.en)===norm(i.en)||norm(d.ru)===norm(i.ru)||seen.has(norm(d[field])))continue;seen.add(norm(d[field]));distractors.push(d[field]);if(distractors.length===3)break}const answers=shuffle([correct,...distractors]);const grid=el('div','choices');answers.forEach((v,k)=>{const b=el('button','choice');b.dataset.value=v;b.append(el('span','key',String(k+1)),el('span','',v));b.onclick=()=>finish(v===correct,b);grid.append(b)});$('interaction').append(grid)}
+function finish(ok,chosen){if(answered)return;answered=true;const i=currentItem();record(i,ok,actualMode);if(ok)right++;else missed.push(i);const f=$('feedback');f.className='feedback '+(ok?'good':'bad');const typed=$('typed');let message;if(actualMode==='learn')message=ok?'Marked as known.':'Added to your review list.';else if(ok)message='Correct!';else if(hintUsed&&typed&&accepted(i,typed.value))message='Correct with a hint — practise it again.';else message='Not quite. Review this expression.';f.textContent=message+'\n'+i.en+' — '+i.ru;for(const b of $('interaction').querySelectorAll('button,input')){b.disabled=true;if(b.classList.contains('choice')){if(b.dataset.value===i[actualMode==='recognise'?'ru':'en'])b.classList.add('correct');else if(b===chosen)b.classList.add('wrong')}}$('speak').classList.toggle('hidden',!speechSupported);$('next').textContent=idx===round.length-1?'See results →':'Continue →';$('next').classList.remove('hidden');progress();$('next').focus()}
+function next(){if(!answered)return;idx++;if(idx>=round.length){results();return}render()}
+function results(){show('result');$('resultScore').textContent=`${right}/${round.length}`;$('resultTitle').textContent=mode==='learn'?'Flashcard round complete':right===round.length?'Excellent recall!':'Practice round complete';$('resultText').textContent=mode==='learn'?`${right} marked as known. Next, try a mixed test.`:`${right} correct on the first attempt without hints. ${missed.length} to revisit.`;$('resultMisses').replaceChildren();if(missed.length){$('resultMisses').append(el('h2','','Review these expressions'));for(const i of missed){const r=el('div','listrow');const t=el('div');t.append(el('b','',i.en),el('small','',i.ru));r.append(t);if(speechSupported){const b=el('button','ghost','🔊');b.setAttribute('aria-label','Hear '+i.en);b.onclick=()=>say(i.en);r.append(b)}$('resultMisses').append(r)}}$('retry').disabled=!missed.length;$('toMixed').classList.toggle('hidden',mode!=='learn')}
+function browse(){show('library');$('libTitle').textContent=topicSel.value==='ALL'?'All vocabulary':topicSel.value;$('search').value='';renderLibrary()}
+function renderLibrary(){const q=$('search').value.trim().toLowerCase();$('libList').replaceChildren();const a=pool(topicSel.value).filter(i=>(i.en+' '+i.ru).toLowerCase().includes(q));if(!a.length)$('libList').append(el('p','muted','No matching expressions.'));for(const i of a){const r=el('div','listrow'),t=el('div');t.append(el('b','',i.en),el('small','',i.ru));r.append(t);if(speechSupported){const b=el('button','ghost','🔊');b.setAttribute('aria-label','Hear '+i.en);b.onclick=()=>say(i.en);r.append(b)}$('libList').append(r)}}
+$('start').onclick=()=>start(config());$('review').onclick=()=>start({topic:'ALL',mode:'mixed',n:Number($('size').value),review:true});$('browse').onclick=browse;$('search').oninput=renderLibrary;topicSel.onchange=refresh;$('next').onclick=next;$('homeBtn').onclick=home;$('done').onclick=home;$('again').onclick=()=>start(lastCfg);$('retry').onclick=()=>start({...lastCfg,mode:mode==='learn'?'mixed':mode,review:false},missed);$('toMixed').onclick=()=>start({...lastCfg,mode:'mixed',review:false},round);$('reset').onclick=()=>{if(confirm('Reset all vocabulary progress in this browser?')){stats={};save();refresh()}};
+document.addEventListener('keydown',e=>{if(screen!=='game'||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(answered){if(e.key==='Enter'&&document.activeElement!==$('next')){e.preventDefault();next()}return}if(actualMode==='recognise'||actualMode==='recall'){const n=Number(e.key);if(n>=1&&n<=4){const b=$('interaction').querySelectorAll('.choice')[n-1];if(b){e.preventDefault();b.click()}}}});home();
+</script></body></html>
